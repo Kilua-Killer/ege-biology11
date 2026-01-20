@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тесты - ЕГЭ по биологии 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="/static/js/test.js"></script>
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-blue-600 text-white p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold">ЕГЭ по биологии 2026</h1>
+            <div class="space-x-4">
+                <a href="/" class="hover:text-blue-200">Главная</a>
+                <a href="/test" class="hover:text-blue-200">Тесты</a>
+                <a href="/theory" class="hover:text-blue-200">Теория</a>
+                <a href="/progress" class="hover:text-blue-200">Прогресс</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto p-6">
+        <h2 class="text-3xl font-bold text-gray-800 mb-6">Тестирование ЕГЭ по биологии 2026</h2>
+        
+        <div id="test-selection" class="space-y-6">
+            <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+                <h3 class="text-xl font-semibold mb-4">Выберите раздел для тестирования</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <button onclick="startTestCategory(1)" class="bg-blue-100 p-4 rounded-lg hover:bg-blue-200 transition-colors text-left">
+                        <h4 class="font-semibold text-blue-800">🌱 Ботаника</h4>
+                        <p class="text-gray-600">5 вопросов</p>
+                    </button>
+                    <button onclick="startTestCategory(2)" class="bg-green-100 p-4 rounded-lg hover:bg-green-200 transition-colors text-left">
+                        <h4 class="font-semibold text-green-800">🦎 Зоология</h4>
+                        <p class="text-gray-600">5 вопросов</p>
+                    </button>
+                    <button onclick="startTestCategory(3)" class="bg-purple-100 p-4 rounded-lg hover:bg-purple-200 transition-colors text-left">
+                        <h4 class="font-semibold text-purple-800">🧬 Генетика</h4>
+                        <p class="text-gray-600">5 вопросов</p>
+                    </button>
+                    <button onclick="startTestCategory(4)" class="bg-red-100 p-4 rounded-lg hover:bg-red-200 transition-colors text-left">
+                        <h4 class="font-semibold text-red-800">🧍 Анатомия человека</h4>
+                        <p class="text-gray-600">5 вопросов</p>
+                    </button>
+                    <button onclick="startTestCategory(5)" class="bg-yellow-100 p-4 rounded-lg hover:bg-yellow-200 transition-colors text-left">
+                        <h4 class="font-semibold text-yellow-800">🌍 Экология</h4>
+                        <p class="text-gray-600">5 вопросов</p>
+                    </button>
+                    <button onclick="startTestCategory(6)" class="bg-indigo-100 p-4 rounded-lg hover:bg-indigo-200 transition-colors text-left">
+                        <h4 class="font-semibold text-indigo-800">🔬 Общая биология</h4>
+                        <p class="text-gray-600">5 вопросов</p>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+                <h3 class="text-xl font-semibold mb-4">Полный тест ЕГЭ 2026</h3>
+                <p class="text-gray-600 mb-4">150 вопросов - полный экзамен в формате ЕГЭ с ограничением по времени</p>
+                <button onclick="startFullTest()" class="bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 font-semibold">
+                    Начать полный экзамен (3.5 часа)
+                </button>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-xl font-semibold mb-4">Режимы тестирования</h3>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded">
+                        <div>
+                            <h4 class="font-semibold">Обучение</h4>
+                            <p class="text-gray-600 text-sm">Без ограничения времени, с подсказками</p>
+                        </div>
+                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded">Рекомендуется</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded">
+                        <div>
+                            <h4 class="font-semibold">Экзамен</h4>
+                            <p class="text-gray-600 text-sm">С ограничением времени, без подсказок</p>
+                        </div>
+                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded">Стандарт</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded">
+                        <div>
+                            <h4 class="font-semibold">Быстрая проверка</h4>
+                            <p class="text-gray-600 text-sm">10 случайных вопросов</p>
+                        </div>
+                        <button onclick="startQuickTest()" class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded hover:bg-yellow-200 transition-colors">5 минут</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="test-container" class="mt-6">
+            <!-- Здесь будет отображаться тест -->
+        </div>
+
+        <div id="timer" class="text-2xl font-bold text-center mt-4 text-gray-700" style="display: none;">
+            <!-- Таймер -->
+        </div>
+    </main>
+
+    <footer class="bg-gray-800 text-white p-6 mt-12">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2026 ЕГЭ по биологии. Все права защищены.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,107 @@
+/* Дополнительные стили для сайта ЕГЭ по биологии */
+
+/* Анимации */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Стили для кнопок */
+.btn-primary {
+    @apply bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors;
+}
+
+.btn-success {
+    @apply bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 transition-colors;
+}
+
+.btn-danger {
+    @apply bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 transition-colors;
+}
+
+/* Стили для карточек */
+.card {
+    @apply bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow;
+}
+
+/* Стили для прогресс-баров */
+.progress-bar {
+    @apply w-full bg-gray-200 rounded-full h-2;
+}
+
+.progress-fill {
+    @apply h-2 rounded-full transition-all duration-300;
+}
+
+/* Стили для навигации */
+.nav-link {
+    @apply hover:text-blue-200 transition-colors;
+}
+
+/* Стили для разделов */
+.section-card {
+    @apply p-4 rounded-lg transition-colors cursor-pointer;
+}
+
+.section-card:hover {
+    @apply transform scale-105;
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+    .container {
+        @apply px-4;
+    }
+    
+    .grid-cols-3 {
+        @apply grid-cols-1;
+    }
+    
+    .md\\:grid-cols-2 {
+        @apply grid-cols-1;
+    }
+}
+
+/* Стили для темной темы (если понадобится) */
+.dark-theme {
+    @apply bg-gray-900 text-white;
+}
+
+.dark-theme .card {
+    @apply bg-gray-800;
+}
+
+/* Стили для анимации загрузки */
+.loading {
+    @apply animate-spin;
+}
+
+/* Стили для уведомлений */
+.notification {
+    @apply fixed top-4 right-4 p-4 rounded-lg shadow-lg z-50;
+}
+
+.notification.success {
+    @apply bg-green-500 text-white;
+}
+
+.notification.error {
+    @apply bg-red-500 text-white;
+}
+
+.notification.warning {
+    @apply bg-yellow-500 text-white;
+}
+
+/* Стили для модальных окон */
+.modal {
+    @apply fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50;
+}
+
+.modal-content {
+    @apply bg-white p-6 rounded-lg shadow-xl max-w-md w-full mx-4;
+}

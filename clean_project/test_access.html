@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Проверка доступа</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .status {
+            padding: 20px;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .info { background: #d1ecf1; color: #0c5460; }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Проверка доступа к сайту</h1>
+    
+    <div class="status info">
+        <h3>📱 Информация о доступе</h3>
+        <p><strong>Ваш IP-адрес:</strong> <span id="ip">...</span></p>
+        <p><strong>Порт сайта:</strong> 8001</p>
+        <p><strong>Текущее время:</strong> <span id="time">...</span></p>
+    </div>
+
+    <div class="status success">
+        <h3>✅ Локальный доступ</h3>
+        <p>На этом компьютере: <a href="http://localhost:8001" target="_blank">http://localhost:8001</a></p>
+        <button onclick="window.open('http://localhost:8001', '_blank')">Открыть локальный сайт</button>
+    </div>
+
+    <div class="status info">
+        <h3>🌐 Сетевой доступ</h3>
+        <p>В вашей сети: <a href="http://192.168.1.109:8001" target="_blank">http://192.168.1.109:8001</a></p>
+        <button onclick="window.open('http://192.168.1.109:8001', '_blank')">Открыть сетевой сайт</button>
+    </div>
+
+    <div class="status info">
+        <h3>🌍 Глобальный доступ</h3>
+        <p><strong>Внешний IP:</strong> <span id="external-ip">...</span></p>
+        <p>Глобальная ссылка: <a href="http://95.173.135.123:8001" target="_blank">http://95.173.135.123:8001</a></p>
+        <button onclick="window.open('http://95.173.135.123:8001', '_blank')">Открыть глобальный сайт</button>
+    </div>
+
+    <div class="status error">
+        <h3>⚠️ Если не работает</h3>
+        <p><strong>Проверьте:</strong></p>
+        <ul>
+            <li>Сайт запущен? (python run_smart.py)</li>
+            <li>Порт 8001 свободен?</li>
+            <li>Антивирус не блокирует?</li>
+            <li>Брандмауэр разрешает доступ?</li>
+            <li>Телефон в той же сети?</li>
+        </ul>
+    </div>
+
+    <script>
+        // Показываем время
+        function updateTime() {
+            document.getElementById('time').textContent = new Date().toLocaleString();
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        // Получаем локальный IP
+        fetch('https://api.ipify.org?format=json')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('ip').textContent = data.ip;
+                document.getElementById('external-ip').textContent = data.ip;
+            })
+            .catch(error => {
+                document.getElementById('ip').textContent = 'Не удалось получить';
+                document.getElementById('external-ip').textContent = 'Не удалось получить';
+            });
+
+        // Проверяем доступность сайтов
+        function checkSite(url, elementId) {
+            fetch(url)
+                .then(response => {
+                    if (response.ok) {
+                        document.getElementById(elementId).innerHTML += ' ✅ Доступен';
+                    } else {
+                        document.getElementById(elementId).innerHTML += ' ❌ Недоступен';
+                    }
+                })
+                .catch(error => {
+                    document.getElementById(elementId).innerHTML += ' ❌ Ошибка: ' + error.message;
+                });
+        }
+
+        // Проверяем все ссылки
+        setTimeout(() => {
+            checkSite('http://localhost:8001', 'local-status');
+            checkSite('http://192.168.1.109:8001', 'network-status');
+            checkSite('http://95.173.135.123:8001', 'global-status');
+        }, 2000);
+    </script>
+</body>
+</html>

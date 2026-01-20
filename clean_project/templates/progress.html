@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Прогресс - ЕГЭ по биологии</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-blue-600 text-white p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold">ЕГЭ по биологии</h1>
+            <div class="space-x-4">
+                <a href="/" class="hover:text-blue-200">Главная</a>
+                <a href="/test" class="hover:text-blue-200">Тесты</a>
+                <a href="/theory" class="hover:text-blue-200">Теория</a>
+                <a href="/progress" class="hover:text-blue-200">Прогресс</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto p-6">
+        <h2 class="text-3xl font-bold text-gray-800 mb-6">Мой прогресс</h2>
+        
+        <div class="grid md:grid-cols-3 gap-6 mb-6">
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-lg font-semibold text-gray-600 mb-2">Общий прогресс</h3>
+                <div class="text-3xl font-bold text-blue-600 mb-2">67%</div>
+                <div class="w-full bg-gray-200 rounded-full h-3">
+                    <div class="bg-blue-600 h-3 rounded-full" style="width: 67%"></div>
+                </div>
+                <p class="text-sm text-gray-500 mt-2">1000/1500 вопросов пройдено</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-lg font-semibold text-gray-600 mb-2">Средний балл</h3>
+                <div class="text-3xl font-bold text-green-600 mb-2">78</div>
+                <div class="flex items-center text-sm text-gray-500">
+                    <span class="text-green-500">↑ +5</span>
+                    <span class="ml-2">за последнюю неделю</span>
+                </div>
+                <p class="text-sm text-gray-500 mt-2">Прогресс улучшается!</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-lg font-semibold text-gray-600 mb-2">Время обучения</h3>
+                <div class="text-3xl font-bold text-purple-600 mb-2">24ч 35м</div>
+                <p class="text-sm text-gray-500">За последние 30 дней</p>
+                <p class="text-sm text-gray-500 mt-2">~50 минут в день</p>
+            </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+            <h3 class="text-xl font-semibold mb-4">Прогресс по разделам</h3>
+            <div class="space-y-4">
+                <div>
+                    <div class="flex justify-between mb-1">
+                        <span class="font-medium">🌱 Ботаника</span>
+                        <span class="text-sm text-gray-600">85%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="bg-green-500 h-2 rounded-full" style="width: 85%"></div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="flex justify-between mb-1">
+                        <span class="font-medium">🦎 Зоология</span>
+                        <span class="text-sm text-gray-600">72%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="bg-blue-500 h-2 rounded-full" style="width: 72%"></div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="flex justify-between mb-1">
+                        <span class="font-medium">🧬 Генетика</span>
+                        <span class="text-sm text-gray-600">45%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="bg-yellow-500 h-2 rounded-full" style="width: 45%"></div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="flex justify-between mb-1">
+                        <span class="font-medium">🧍 Анатомия человека</span>
+                        <span class="text-sm text-gray-600">78%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="bg-purple-500 h-2 rounded-full" style="width: 78%"></div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="flex justify-between mb-1">
+                        <span class="font-medium">🌍 Экология</span>
+                        <span class="text-sm text-gray-600">90%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="bg-green-500 h-2 rounded-full" style="width: 90%"></div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="flex justify-between mb-1">
+                        <span class="font-medium">🔬 Общая биология</span>
+                        <span class="text-sm text-gray-600">60%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="bg-indigo-500 h-2 rounded-full" style="width: 60%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-xl font-semibold mb-4">Последние тесты</h3>
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                        <div>
+                            <h4 class="font-medium">Полный тест ЕГЭ</h4>
+                            <p class="text-sm text-gray-500">2 часа назад</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-lg font-bold text-green-600">82</div>
+                            <div class="text-xs text-gray-500">150 вопросов</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                        <div>
+                            <h4 class="font-medium">Генетика</h4>
+                            <p class="text-sm text-gray-500">Вчера</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-lg font-bold text-yellow-600">65</div>
+                            <div class="text-xs text-gray-500">20 вопросов</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                        <div>
+                            <h4 class="font-medium">Ботаника</h4>
+                            <p class="text-sm text-gray-500">2 дня назад</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-lg font-bold text-green-600">88</div>
+                            <div class="text-xs text-gray-500">25 вопросов</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <h3 class="text-xl font-semibold mb-4">Достижения</h3>
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="text-center p-3 bg-yellow-50 rounded-lg">
+                        <div class="text-2xl mb-1">🏆</div>
+                        <p class="text-xs font-medium">Первый тест</p>
+                    </div>
+                    <div class="text-center p-3 bg-blue-50 rounded-lg">
+                        <div class="text-2xl mb-1">📚</div>
+                        <p class="text-xs font-medium">Теоретик</p>
+                    </div>
+                    <div class="text-center p-3 bg-green-50 rounded-lg">
+                        <div class="text-2xl mb-1">🎯</div>
+                        <p class="text-xs font-medium">Снайпер</p>
+                    </div>
+                    <div class="text-center p-3 bg-purple-50 rounded-lg">
+                        <div class="text-2xl mb-1">⚡</div>
+                        <p class="text-xs font-medium">Скоростной</p>
+                    </div>
+                    <div class="text-center p-3 bg-red-50 rounded-lg">
+                        <div class="text-2xl mb-1">🔥</div>
+                        <p class="text-xs font-medium">Серия</p>
+                    </div>
+                    <div class="text-center p-3 bg-gray-100 rounded-lg">
+                        <div class="text-2xl mb-1">🔒</div>
+                        <p class="text-xs font-medium">???</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gray-800 text-white p-6 mt-12">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2026 ЕГЭ по биологии. Все права защищены.</p>
+        </div>
+    </footer>
+</body>
+</html>
